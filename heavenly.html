@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexhome - Elite UAE Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#000000',
+                        softBurgundy: '#1a1a1a',
+                        peach: '#ff7a5c',
+                        background: '#ffffff',
+                        fadedGray: '#f3f4f6',
+                        inputBg: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.03)',
+                        'float': '0 30px 60px -12px rgba(0, 0, 0, 0.12)',
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%);
+        }
+
+        .tab-active {
+            background-color: #000000;
+            color: white;
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Chic Popup Styles - Centered in Middle */
+        #chic-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -150%);
+            transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            z-index: 5000;
+            width: 90%;
+            max-width: 500px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #chic-popup.show {
+            transform: translate(-50%, -50%);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .popup-blur {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .italic-logo {
+            font-style: italic;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+    </style>
+</head>
+
+<body class="bg-background text-slate-900 overflow-x-hidden pb-12">
+
+    <header id="main-header"
+        class="max-w-[1240px] mx-auto bg-white/90 rounded-[28px] border border-slate-100 lg:border-white/50 shadow-premium px-4 lg:px-12 py-4 lg:py-5 flex items-center justify-between fixed top-4 inset-x-4 lg:top-6 lg:inset-x-0 z-[100] backdrop-blur-xl bg-white/95 lg:bg-white/90 transition-all duration-500 ease-in-out">
+        <div class="flex items-center">
+            <div class="flex items-center justify-center">
+                <img src="alex.png" alt="Alexhome Logo"
+                    class="h-8 lg:h-7 object-contain scale-[2.5] lg:scale-[3] origin-left">
+            </div>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-slate-600">
+            <a href="#" class="hover:text-burgundy transition-all">Buy</a>
+            <a href="#" class="hover:text-burgundy transition-all">Rent</a>
+            <a href="#" class="hover:text-burgundy transition-all">Sell</a>
+            <a href="#" class="hover:text-burgundy transition-all">Agents</a>
+            <a href="#" class="hover:text-burgundy transition-all">Blogs</a>
+            <a href="#" class="hover:text-burgundy transition-all">Contact Us</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-burgundy transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div id="sidebar-overlay"
+        class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[1000] hidden transition-opacity duration-300"></div>
+    <aside id="sidebar"
+        class="fixed top-0 right-0 h-full w-[300px] bg-white z-[1001] translate-x-full invisible transition-all duration-300 ease-in-out shadow-2xl flex flex-col">
+        <div class="p-6 flex items-center justify-between border-b border-slate-100">
+            <div class="h-8">
+                <img src="alex.png" alt="Logo" class="h-full object-contain brightness-0 opacity-80">
+            </div>
+            <button id="close-sidebar" class="p-2 text-slate-500 hover:text-burgundy transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <nav class="flex-1 p-8 flex flex-col gap-6 text-[18px] font-bold text-slate-700">
+            <a href="#" class="hover:text-burgundy transition-all">Buy</a>
+            <a href="#" class="hover:text-burgundy transition-all">Rent</a>
+            <a href="#" class="hover:text-burgundy transition-all">Sell</a>
+            <a href="#" class="hover:text-burgundy transition-all">Agents</a>
+            <a href="#" class="hover:text-burgundy transition-all">Blogs</a>
+            <a href="#" class="hover:text-burgundy transition-all">Contact Us</a>
+        </nav>
+        <div class="p-8 border-t border-slate-100">
+            <p class="text-slate-400 text-[13px] font-medium">&copy; 2026 Alexhome UAE</p>
+        </div>
+    </aside>
+
+    <!-- Chic Popup -->
+    <div id="chic-popup">
+        <div
+            class="popup-blur border border-slate-200 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] rounded-[32px] p-6 lg:p-8 relative overflow-hidden group">
+            <!-- Decorative Element -->
+            <div
+                class="absolute -top-12 -right-12 w-32 h-32 bg-black/5 rounded-full blur-3xl group-hover:bg-black/10 transition-colors">
+            </div>
+
+            <button id="close-popup" class="absolute top-4 right-4 text-slate-400 hover:text-black transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="flex flex-col items-center text-center">
+                <div
+                    class="w-14 h-14 bg-black rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-black/20">
+                    <img src="alex.png" alt="Logo" class="w-8 brightness-0 invert">
+                </div>
+                <h3 class="text-[22px] font-bold text-slate-900 mb-2">Exclusive UAE Insight</h3>
+                <p class="text-slate-500 text-[15px] leading-relaxed mb-6">Join our elite circle. Receive curated
+                    property listings and market trends before they hit the general market.</p>
+
+                <div class="w-full relative">
+                    <input type="email" placeholder="Your professional email"
+                        class="w-full bg-slate-100/50 border-none rounded-2xl px-5 py-4 text-[14px] font-medium transition-all focus:bg-white focus:ring-1 focus:ring-black outline-none mb-3">
+                    <button
+                        class="w-full bg-black text-white py-4 rounded-2xl font-bold text-[15px] hover:bg-slate-900 transition-all active:scale-95">Get
+                        Instant Access</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="w-full relative">
+        <!-- Hero Card -->
+        <section class="w-full relative h-[380px] lg:h-[560px] overflow-hidden shadow-premium">
+            <img src="pexels-jdgromov-4502720.jpg" class="w-full h-full object-cover" alt="Elite Modern House">
+            <div class="absolute inset-0 hero-gradient"></div>
+
+            <!-- Hero Content -->
+            <div
+                class="absolute inset-x-0 top-0 pt-32 lg:pt-40 px-4 lg:px-12 flex flex-col justify-start items-start max-w-[1240px] mx-auto">
+                <h1
+                    class="text-white text-[32px] lg:text-[72px] font-bold leading-[1.1] lg:leading-[1.05] tracking-tight text-left mb-4">
+                    Find the perfect <br> home in the UAE.
+                </h1>
+                <p class="text-white/80 text-[16px] lg:text-[20px] max-w-xl leading-relaxed">
+                    Discover luxury villas and premium apartments in Dubai and Abu Dhabi with Alexhome's expert guidance
+                    and exclusive listings.
+                </p>
+            </div>
+        </section>
+
+        <!-- Floating Search Bar -->
+        <div
+            class="relative lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-[560px] lg:-translate-y-1/2 w-full max-w-[1240px] px-4 lg:px-12 mt-10 lg:mt-0 z-30">
+            <div
+                class="reveal bg-white lg:bg-white/95 lg:backdrop-blur-xl w-full rounded-[32px] lg:rounded-[42px] custom-shadow p-6 lg:p-8 lg:border lg:border-white/50">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 mt-2 lg:mt-0">
+                        <h2 class="text-[26px] lg:text-[22px] font-extrabold text-[#111827]">Find out your Place</h2>
+
+                        <!-- Tabs -->
+                        <div class="flex bg-slate-100/80 p-1.5 rounded-[22px] gap-1 overflow-x-auto no-scrollbar">
+                            <button onclick="switchTab(this)"
+                                class="tab-btn tab-active flex items-center gap-2 px-5 lg:px-7 py-2.5 rounded-[18px] text-[13px] lg:text-[14px] font-bold shadow-sm transition-all whitespace-nowrap">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2Z" />
+                                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2Z" />
+                                    <path d="M10 6h4" />
+                                    <path d="M10 10h4" />
+                                    <path d="M10 14h4" />
+                                    <path d="M10 18h4" />
+                                </svg>
+                                City
+                            </button>
+                            <button onclick="switchTab(this)"
+                                class="tab-btn flex items-center gap-2 px-5 lg:px-7 py-2.5 rounded-[18px] text-[13px] lg:text-[14px] font-bold text-slate-500 hover:text-burgundy transition-all whitespace-nowrap">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                    <polyline points="9 22 9 12 15 12 15 22" />
+                                </svg>
+                                House
+                            </button>
+                            <button onclick="switchTab(this)"
+                                class="tab-btn flex items-center gap-2 px-5 lg:px-7 py-2.5 rounded-[18px] text-[13px] lg:text-[14px] font-bold text-slate-500 hover:text-burgundy transition-all whitespace-nowrap">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                                    <path d="M3 9h18" />
+                                    <path d="M9 21V9" />
+                                </svg>
+                                Residential
+                            </button>
+                            <button onclick="switchTab(this)"
+                                class="tab-btn flex items-center gap-2 px-5 lg:px-7 py-2.5 rounded-[18px] text-[13px] lg:text-[14px] font-bold text-slate-500 hover:text-burgundy transition-all whitespace-nowrap">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M3 21h18" />
+                                    <path d="M3 7v1a3 3 0 0 0 6 0V7m0 1v1a3 3 0 0 0 6 0V8m0 1v1a3 3 0 0 0 6 0V7H3Z" />
+                                    <path
+                                        d="M19 21V7a2 2 0 0 1 2-2M15 21V7a2 2 0 0 0-2-2M9 21V7a2 2 0 0 1 2-2M5 21V7a2 2 0 0 0-2-2" />
+                                </svg>
+                                Apartment
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search Inputs Grid -->
+                    <div class="flex flex-col lg:flex-row items-center gap-4">
+                        <div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 text-left">
+                            <div
+                                class="bg-slate-50/80 px-4 lg:px-5 py-4 rounded-[20px] lg:rounded-[22px] border border-slate-100 group hover:border-burgundy/20 transition-all cursor-pointer">
+                                <p
+                                    class="text-[9px] lg:text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1">
+                                    Looking for</p>
+                                <p class="text-[14px] lg:text-[15px] font-bold text-slate-800">House</p>
+                            </div>
+                            <div
+                                class="bg-slate-50/80 px-4 lg:px-5 py-4 rounded-[20px] lg:rounded-[22px] border border-slate-100 group hover:border-burgundy/20 transition-all cursor-pointer">
+                                <p
+                                    class="text-[9px] lg:text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1">
+                                    Price</p>
+                                <p class="text-[14px] lg:text-[15px] font-bold text-slate-800">AED 1M - 5M</p>
+                            </div>
+                            <div
+                                class="bg-slate-50/80 px-4 lg:px-5 py-4 rounded-[20px] lg:rounded-[22px] border border-slate-100 group hover:border-burgundy/20 transition-all cursor-pointer">
+                                <p
+                                    class="text-[9px] lg:text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1">
+                                    Location</p>
+                                <p class="text-[14px] lg:text-[15px] font-bold text-slate-800 truncate">Dubai, UAE</p>
+                            </div>
+                            <div
+                                class="bg-slate-50/80 px-4 lg:px-5 py-4 rounded-[20px] lg:rounded-[22px] border border-slate-100 group hover:border-burgundy/20 transition-all cursor-pointer">
+                                <p
+                                    class="text-[9px] lg:text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-1">
+                                    Rooms</p>
+                                <div class="flex items-center justify-between">
+                                    <p class="text-[14px] lg:text-[15px] font-bold text-slate-800">4 Bed, 2 Bath</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button
+                            class="bg-burgundy text-white w-full lg:w-auto px-10 py-5 lg:h-full rounded-[20px] lg:rounded-[24px] font-extrabold flex items-center justify-center gap-3 hover:bg-[#000000] transition-all shadow-xl shadow-black/20 active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.3-4.3" />
+                            </svg>
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Prop Section -->
+            <section class="reveal pt-48 lg:pt-52 pb-16 lg:pb-28 px-4 lg:px-12 text-center max-w-[1240px] mx-auto">
+                <h2
+                    class="text-[32px] lg:text-[58px] font-bold tracking-tight leading-[1.2] lg:leading-[1.15] text-slate-900 max-w-5xl mx-auto">
+                    Discover a <span class="text-burgundy">Seamless</span>
+                    <span class="inline-block translate-y-2 mx-1 scale-75 lg:scale-100">
+
+                    </span>
+                    Luxury Real Estate <br class="hidden lg:block"> Experience in the UAE with Alexhome
+                    <span class="inline-block translate-y-2 mx-1 scale-75 lg:scale-100">
+
+                    </span>
+                </h2>
+
+                <!-- Feature Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 max-w-[1240px] mx-auto px-4">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-slate-50/50 p-8 rounded-[32px] border border-slate-100/50 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all group text-center">
+                        <div
+                            class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[20px] font-extrabold text-slate-900 mb-3 text-nowrap">Trusted Agents</h3>
+                        <p class="text-slate-500 text-[14px] leading-relaxed font-medium">Work with verified real estate
+                            professionals.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-slate-50/50 p-8 rounded-[32px] border border-slate-100/50 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all group text-center">
+                        <div
+                            class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M20 7h-9" />
+                                <path d="M14 17H5" />
+                                <circle cx="17" cy="17" r="3" />
+                                <circle cx="7" cy="7" r="3" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[20px] font-extrabold text-slate-900 mb-3 text-nowrap">Best Price Guarantee</h3>
+                        <p class="text-slate-500 text-[14px] leading-relaxed font-medium">Get competitive property deals
+                            in
+                            prime locations.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-slate-50/50 p-8 rounded-[32px] border border-slate-100/50 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all group text-center">
+                        <div
+                            class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 12h18" />
+                                <path d="M12 3v18" />
+                                <path d="m5 10 2 2-2 2" />
+                                <path d="m19 10-2 2 2 2" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[20px] font-extrabold text-slate-900 mb-3 text-nowrap">Easy Process</h3>
+                        <p class="text-slate-500 text-[14px] leading-relaxed font-medium">Seamless property search,
+                            viewings, and transactions.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div
+                        class="bg-slate-50/50 p-8 rounded-[32px] border border-slate-100/50 hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all group text-center">
+                        <div
+                            class="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-[20px] font-extrabold text-slate-900 mb-3 text-nowrap">Secure Transactions</h3>
+                        <p class="text-slate-500 text-[14px] leading-relaxed font-medium">Safe and verified listings to
+                            protect your investment.</p>
+                    </div>
+                </div>
+                <!-- Property Discovery Section -->
+                <section class="reveal py-20 lg:py-32 px-4 lg:px-12 bg-white">
+                    <div class="max-w-[1240px] mx-auto">
+                        <!-- Section Header -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-16 px-4 lg:px-0">
+                            <h2
+                                class="text-[32px] lg:text-[40px] font-bold text-slate-900 tracking-tight lg:whitespace-nowrap">
+                                Find your Comfortable Place</h2>
+
+                            <!-- Discovery Tabs -->
+                            <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+                                <button onclick="switchTab(this)"
+                                    class="bg-[#000000] text-white flex items-center gap-2.5 px-6 py-3 rounded-full text-[14px] font-bold shadow-lg shadow-black/20 whitespace-nowrap">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                                        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2Z" />
+                                        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2Z" />
+                                        <path d="M10 6h4" />
+                                        <path d="M10 10h4" />
+                                        <path d="M10 14h4" />
+                                        <path d="M10 18h4" />
+                                    </svg>
+                                    City
+                                </button>
+                                <button onclick="switchTab(this)"
+                                    class="bg-slate-50 text-slate-600 border border-slate-100 flex items-center gap-2.5 px-6 py-3 rounded-full text-[14px] font-bold hover:bg-slate-100 transition-all whitespace-nowrap">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                        <polyline points="9 22 9 12 15 12 15 22" />
+                                    </svg>
+                                    House
+                                </button>
+                                <button onclick="switchTab(this)"
+                                    class="bg-slate-50 text-slate-600 border border-slate-100 flex items-center gap-2.5 px-6 py-3 rounded-full text-[14px] font-bold hover:bg-slate-100 transition-all whitespace-nowrap">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                                        <path d="M3 9h18" />
+                                        <path d="M9 21V9" />
+                                    </svg>
+                                    Residential
+                                </button>
+                                <button onclick="switchTab(this)"
+                                    class="bg-slate-50 text-slate-600 border border-slate-100 flex items-center gap-2.5 px-6 py-3 rounded-full text-[14px] font-bold hover:bg-slate-100 transition-all whitespace-nowrap">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M3 21h18" />
+                                        <path
+                                            d="M3 7v1a3 3 0 0 0 6 0V7m0 1v1a3 3 0 0 0 6 0V8m0 1v1a3 3 0 0 0 6 0V7H3Z" />
+                                        <path
+                                            d="M19 21V7a2 2 0 0 1 2-2M15 21V7a2 2 0 0 0-2-2M9 21V7a2 2 0 0 1 2-2M5 21V7a2 2 0 0 0-2-2" />
+                                    </svg>
+                                    Apartment
+                                </button>
+                                <button
+                                    class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-slate-400 hover:text-burgundy transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="m9 18 6-6-6-6" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Property Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 text-left">
+                            <!-- Property 1 -->
+                            <div class="group cursor-pointer">
+                                <div
+                                    class="relative aspect-[4/3] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Sunset Towers Eklosbet">
+                                    <div
+                                        class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 to-transparent">
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-400 text-[12px] font-medium mb-3 px-1">
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path
+                                                d="M2 20h20M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M3 13h18M3 7h18M3 3h18" />
+                                        </svg> Bed-08</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 0L3 6" />
+                                            <path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+                                            <path d="M18 11V7a2 2 0 0 0-2-2H8" />
+                                            <path d="M22 13V11a2 2 0 0 0-2-2H12" />
+                                        </svg> Bathroom-05</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M3 6h18M3 18h18M3 12h18" />
+                                        </svg> 9500sqft</span>
+                                </div>
+                                <h4 class="text-[22px] font-extrabold text-[#111827] mb-2 px-1">Palm Jumeirah Villa</h4>
+                                <div class="flex items-center gap-2 px-1">
+                                    <span class="text-[#000000] font-bold text-[17px]">AED 12,000,000</span>
+                                    <span class="text-slate-300">.</span>
+                                    <span class="text-slate-500 font-medium text-[14px]">Beachfront Mansion</span>
+                                </div>
+                            </div>
+
+                            <!-- Property 2 -->
+                            <div class="group cursor-pointer">
+                                <div
+                                    class="relative aspect-[4/3] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Sunset Towers Eklosbet">
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-400 text-[12px] font-medium mb-3 px-1">
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path
+                                                d="M2 20h20M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M3 13h18M3 7h18M3 3h18" />
+                                        </svg> Bed-06</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 0L3 6" />
+                                            <path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+                                            <path d="M18 11V7a2 2 0 0 0-2-2H8" />
+                                            <path d="M22 13V11a2 2 0 0 0-2-2H12" />
+                                        </svg> Bathroom-04</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M3 6h18M3 18h18M3 12h18" />
+                                        </svg> 5500sqft</span>
+                                </div>
+                                <h4 class="text-[22px] font-extrabold text-[#111827] mb-2 px-1">Downtown Skyline Loft
+                                </h4>
+                                <div class="flex items-center gap-2 px-1">
+                                    <span class="text-[#000000] font-bold text-[17px]">AED 3,500,000</span>
+                                    <span class="text-slate-300">.</span>
+                                    <span class="text-slate-500 font-medium text-[14px]">Luxury Penthouse</span>
+                                </div>
+                            </div>
+
+                            <!-- Property 3 -->
+                            <div class="group cursor-pointer">
+                                <div
+                                    class="relative aspect-[4/3] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Sunset Towers Eklosbet">
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-400 text-[12px] font-medium mb-3 px-1">
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path
+                                                d="M2 20h20M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M3 13h18M3 7h18M3 3h18" />
+                                        </svg> Bed-07</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 0L3 6" />
+                                            <path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+                                            <path d="M18 11V7a2 2 0 0 0-2-2H8" />
+                                            <path d="M22 13V11a2 2 0 0 0-2-2H12" />
+                                        </svg> Bathroom-04</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M3 6h18M3 18h18M3 12h18" />
+                                        </svg> 7500sqft</span>
+                                </div>
+                                <h4 class="text-[22px] font-extrabold text-[#111827] mb-2 px-1">Business Bay Residency
+                                </h4>
+                                <div class="flex items-center gap-2 px-1">
+                                    <span class="text-[#000000] font-bold text-[17px]">AED 2,850,000</span>
+                                    <span class="text-slate-300">.</span>
+                                    <span class="text-slate-500 font-medium text-[14px]">Duplex Apartment</span>
+                                </div>
+                            </div>
+
+                            <!-- Property 4 -->
+                            <div class="group cursor-pointer">
+                                <div
+                                    class="relative aspect-[4/3] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Sunset Towers Eklosbet">
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-400 text-[12px] font-medium mb-3 px-1">
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path
+                                                d="M2 20h20M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M3 13h18M3 7h18M3 3h18" />
+                                        </svg> Bed-04</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 0L3 6" />
+                                            <path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+                                            <path d="M18 11V7a2 2 0 0 0-2-2H8" />
+                                            <path d="M22 13V11a2 2 0 0 0-2-2H12" />
+                                        </svg> Bathroom-04</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M3 6h18M3 18h18M3 12h18" />
+                                        </svg> 2500sqft</span>
+                                </div>
+                                <h4 class="text-[22px] font-extrabold text-[#111827] mb-2 px-1">Yas Island Villa</h4>
+                                <div class="flex items-center gap-2 px-1">
+                                    <span class="text-[#000000] font-bold text-[17px]">AED 5,200,000</span>
+                                    <span class="text-slate-300">.</span>
+                                    <span class="text-slate-500 font-medium text-[14px]">Modern Garden Home</span>
+                                </div>
+                            </div>
+
+                            <!-- Property 5 -->
+                            <div class="group cursor-pointer">
+                                <div
+                                    class="relative aspect-[4/3] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Sunset Towers Eklosbet">
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-400 text-[12px] font-medium mb-3 px-1">
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path
+                                                d="M2 20h20M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M3 13h18M3 7h18M3 3h18" />
+                                        </svg> Bed-07</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 0L3 6" />
+                                            <path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+                                            <path d="M18 11V7a2 2 0 0 0-2-2H8" />
+                                            <path d="M22 13V11a2 2 0 0 0-2-2H12" />
+                                        </svg> Bathroom-04</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M3 6h18M3 18h18M3 12h18" />
+                                        </svg> 6500sqft</span>
+                                </div>
+                                <h4 class="text-[22px] font-extrabold text-[#111827] mb-2 px-1">Marina Sunset Tower</h4>
+                                <div class="flex items-center gap-2 px-1">
+                                    <span class="text-[#000000] font-bold text-[17px]">AED 1,600,000</span>
+                                    <span class="text-slate-300">.</span>
+                                    <span class="text-slate-500 font-medium text-[14px]">High-Rise Studio</span>
+                                </div>
+                            </div>
+
+                            <!-- Property 6 -->
+                            <div class="group cursor-pointer">
+                                <div
+                                    class="relative aspect-[4/3] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm group-hover:shadow-xl transition-shadow duration-500">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Sunset Towers Eklosbet">
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-400 text-[12px] font-medium mb-3 px-1">
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path
+                                                d="M2 20h20M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5M3 13h18M3 7h18M3 3h18" />
+                                        </svg> Bed-05</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 0L3 6" />
+                                            <path d="M14 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
+                                            <path d="M18 11V7a2 2 0 0 0-2-2H8" />
+                                            <path d="M22 13V11a2 2 0 0 0-2-2H12" />
+                                        </svg> Bathroom-04</span>
+                                    <span class="flex items-center gap-1.5 opacity-85"><svg width="14" height="14"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <path d="M3 6h18M3 18h18M3 12h18" />
+                                        </svg> 4500sqft</span>
+                                </div>
+                                <h4 class="text-[22px] font-extrabold text-[#111827] mb-2 px-1">Abu Dhabi Grand
+                                    Residency
+                                </h4>
+                                <div class="flex items-center gap-2 px-1">
+                                    <span class="text-[#000000] font-bold text-[17px]">AED 4,450,000</span>
+                                    <span class="text-slate-300">.</span>
+                                    <span class="text-slate-500 font-medium text-[14px]">Executive Loft</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Easy Steps Section -->
+                <section class="reveal py-20 lg:py-32 px-4 lg:px-12 bg-[#fbfbfc]">
+                    <div class="max-w-[1240px] mx-auto text-center">
+                        <h2 class="text-[32px] lg:text-[44px] font-bold text-slate-900 mb-4">Easy Steps to Own Your UAE
+                            Dream
+                            Home</h2>
+                        <p class="text-slate-500 text-[16px] lg:text-[18px] max-w-2xl mx-auto mb-16 leading-relaxed">
+                            Our seamless process makes buying property in the Emirates simple and hassle-free.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Step 1 -->
+                            <div class="bg-[#5b7291] rounded-[32px] p-6 text-white flex flex-col items-center">
+                                <div
+                                    class="w-full aspect-[1.1] bg-[#4f627d] rounded-[24px] mb-8 flex items-center justify-center relative overflow-hidden">
+                                    <!-- Custom Graphic 1 (Search & Shortlist) -->
+                                    <div class="relative w-32 h-32 flex items-center justify-center">
+                                        <div class="absolute inset-0 bg-white/10 rounded-full blur-xl scale-125"></div>
+                                        <svg viewBox="0 0 100 100" class="w-24 h-24 relative z-10">
+                                            <circle cx="45" cy="45" r="25" fill="none" stroke="white"
+                                                stroke-width="6" />
+                                            <line x1="63" y1="63" x2="85" y2="85" stroke="white" stroke-width="8"
+                                                stroke-linecap="round" />
+                                            <path d="M40 55 L40 45 L45 40 L50 45 L50 55 Z" fill="white" stroke="white"
+                                                stroke-width="2" />
+                                            <circle cx="70" cy="35" r="10" fill="#38bdf8" stroke="white"
+                                                stroke-width="2" />
+                                            <text x="66" y="39" fill="white" font-size="8" font-weight="bold">%</text>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-[20px] lg:text-[22px] font-bold mb-4">Search & Shortlist</h3>
+                                <p class="text-white/80 text-[14px] lg:text-[15px] leading-relaxed px-2">
+                                    Use our advanced filters to find properties that match your budget and needs.
+                                </p>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="bg-[#8a6e8e] rounded-[32px] p-6 text-white flex flex-col items-center">
+                                <div
+                                    class="w-full aspect-[1.1] bg-[#7d5e7d] rounded-[24px] mb-8 flex items-center justify-center relative overflow-hidden">
+                                    <!-- Custom Graphic 2 (Secure Financing) -->
+                                    <div class="relative w-32 h-32 flex items-center justify-center">
+                                        <div class="absolute inset-0 bg-white/10 rounded-full blur-xl scale-125"></div>
+                                        <svg viewBox="0 0 100 100" class="w-24 h-24 relative z-10">
+                                            <rect x="20" y="40" width="50" height="35" rx="4" fill="white"
+                                                fill-opacity="0.2" stroke="white" stroke-width="4" />
+                                            <circle cx="45" cy="57" r="8" fill="white" />
+                                            <text x="40" y="60" fill="#8a6e8e" font-size="8"
+                                                font-weight="bold">AED</text>
+                                            <rect x="55" y="30" width="25" height="30" rx="4" fill="white"
+                                                stroke="#7d5e7d" stroke-width="2" />
+                                            <path d="M62 40 L62 48 M73 40 L73 48" stroke="#7d5e7d" stroke-width="2" />
+                                            <rect x="50" y="55" width="20" height="25" rx="3" fill="#334155" />
+                                            <path d="M55 55 V50 A5 5 0 0 1 65 50 V55" fill="none" stroke="white"
+                                                stroke-width="3" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-[20px] lg:text-[22px] font-bold mb-4">Secure Financing</h3>
+                                <p class="text-white/80 text-[14px] lg:text-[15px] leading-relaxed px-2">
+                                    Get assistance with mortgage options and secure financing with ease.
+                                </p>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="bg-[#cc8a72] rounded-[32px] p-6 text-white flex flex-col items-center">
+                                <div
+                                    class="w-full aspect-[1.1] bg-[#c27a5a] rounded-[24px] mb-8 flex items-center justify-center relative overflow-hidden">
+                                    <!-- Custom Graphic 3 (Schedule a Visit) -->
+                                    <div class="relative w-32 h-32 flex items-center justify-center">
+                                        <div class="absolute inset-0 bg-white/10 rounded-full blur-xl scale-125"></div>
+                                        <svg viewBox="0 0 100 100" class="w-24 h-24 relative z-10">
+                                            <rect x="25" y="25" width="50" height="50" rx="6" fill="white"
+                                                fill-opacity="0.2" stroke="white" stroke-width="4" />
+                                            <path d="M25 40 H75" stroke="white" stroke-width="4" />
+                                            <rect x="35" y="48" width="8" height="8" rx="1" fill="white" />
+                                            <rect x="47" y="48" width="8" height="8" rx="1" fill="white" />
+                                            <rect x="59" y="48" width="8" height="8" rx="1" fill="white" />
+                                            <circle cx="70" cy="70" r="18" fill="white" stroke="#c27a5a"
+                                                stroke-width="2" />
+                                            <line x1="70" y1="70" x2="70" y2="60" stroke="#c27a5a" stroke-width="3"
+                                                stroke-linecap="round" />
+                                            <line x1="70" y1="70" x2="78" y2="70" stroke="#c27a5a" stroke-width="3"
+                                                stroke-linecap="round" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-[20px] lg:text-[22px] font-bold mb-4">Schedule a Visit</h3>
+                                <p class="text-white/80 text-[14px] lg:text-[15px] leading-relaxed px-2">
+                                    Book an in-person or virtual tour with an agent to explore your shortlisted
+                                    properties.
+                                </p>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="bg-[#3da67c] rounded-[32px] p-6 text-white flex flex-col items-center">
+                                <div
+                                    class="w-full aspect-[1.1] bg-[#2a9d6a] rounded-[24px] mb-8 flex items-center justify-center relative overflow-hidden">
+                                    <!-- Custom Graphic 4 (Seal the Deal) -->
+                                    <div class="relative w-32 h-32 flex items-center justify-center">
+                                        <div class="absolute inset-0 bg-white/10 rounded-full blur-xl scale-125"></div>
+                                        <svg viewBox="0 0 100 100" class="w-24 h-24 relative z-10">
+                                            <circle cx="40" cy="50" r="15" fill="none" stroke="white"
+                                                stroke-width="6" />
+                                            <rect x="53" y="45" width="30" height="10" rx="2" fill="white" />
+                                            <path d="M60 55 V62 M75 55 V62" stroke="white" stroke-width="4"
+                                                stroke-linecap="round" />
+                                            <circle cx="35" cy="50" r="4" fill="white" />
+                                            <path d="M40 70 L40 85 M35 75 L45 75" stroke="white" stroke-width="2" />
+                                            <rect x="15" y="15" width="15" height="15" rx="3" fill="#fbbf24" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-[20px] lg:text-[22px] font-bold mb-4">Seal the Deal</h3>
+                                <p class="text-white/80 text-[14px] lg:text-[15px] leading-relaxed px-2">
+                                    Finalize the paperwork, make your payment, and move into your new home!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Knowledge Section -->
+                <section class="reveal py-16 lg:py-32 px-4 lg:px-12 bg-white border-t border-slate-50">
+                    <div class="max-w-[1240px] mx-auto text-left">
+                        <!-- Section Header -->
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 lg:mb-16">
+                            <div class="w-full lg:max-w-3xl">
+                                <h2
+                                    class="text-[28px] lg:text-[48px] font-bold text-slate-900 leading-[1.15] tracking-tight lg:whitespace-nowrap">
+                                    Knowledge at your Fingertips</h2>
+                            </div>
+                            <div class="lg:mb-2 text-left">
+                                <a href="#"
+                                    class="text-slate-900 font-bold text-[14px] lg:text-[16px] hover:text-burgundy transition-colors underline underline-offset-8 decoration-slate-200 hover:decoration-burgundy inline-block">
+                                    Connect with trusted professionals to <br class="hidden lg:block"> find your dream
+                                    UAE
+                                    home.
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Articles Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 lg:gap-y-16">
+                            <!-- Article 1 -->
+                            <div class="group cursor-pointer text-left">
+                                <div
+                                    class="relative aspect-[16/10] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Article Image">
+                                </div>
+                                <div
+                                    class="flex items-center gap-6 text-slate-400 text-[12px] lg:text-[13px] font-medium mb-4 px-1">
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                            <line x1="16" y1="2" x2="16" y2="6" />
+                                            <line x1="8" y1="2" x2="8" y2="6" />
+                                            <line x1="3" y1="10" x2="21" y2="10" />
+                                        </svg>
+                                        21-04-2025
+                                    </span>
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg>
+                                        2 mins reading
+                                    </span>
+                                </div>
+                                <h3
+                                    class="text-[20px] lg:text-[26px] font-bold text-slate-900 mb-3 px-1 leading-tight group-hover:text-burgundy transition-colors">
+                                    The Ultimate Guide to Buying Property in Dubai</h3>
+                                <p class="text-slate-500 text-[14px] lg:text-[16px] px-1 leading-relaxed line-clamp-2">
+                                    Everything You Need to Know for a Smooth and Stress-Free Home Buying Journey in the
+                                    UAE's Most Dynamic Market.
+                                </p>
+                            </div>
+
+                            <!-- Article 2 -->
+                            <div class="group cursor-pointer text-left">
+                                <div
+                                    class="relative aspect-[16/10] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Article Image">
+                                </div>
+                                <div
+                                    class="flex items-center gap-6 text-slate-400 text-[12px] lg:text-[13px] font-medium mb-4 px-1">
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                            <line x1="16" y1="2" x2="16" y2="6" />
+                                            <line x1="8" y1="2" x2="8" y2="6" />
+                                            <line x1="3" y1="10" x2="21" y2="10" />
+                                        </svg>
+                                        21-04-2025
+                                    </span>
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg>
+                                        2 mins reading
+                                    </span>
+                                </div>
+                                <h3
+                                    class="text-[20px] lg:text-[26px] font-bold text-slate-900 mb-3 px-1 leading-tight group-hover:text-burgundy transition-colors">
+                                    Top 5 UAE Real Estate Investment Strategies for 2026</h3>
+                                <p class="text-slate-500 text-[14px] lg:text-[16px] px-1 leading-relaxed line-clamp-2">
+                                    Real estate in the Emirates is one of the most powerful ways to build wealth, if you
+                                    follow the right trends.
+                                </p>
+                            </div>
+
+                            <!-- Article 3 -->
+                            <div class="group cursor-pointer text-left">
+                                <div
+                                    class="relative aspect-[16/10] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Article Image">
+                                </div>
+                                <div
+                                    class="flex items-center gap-6 text-slate-400 text-[12px] lg:text-[13px] font-medium mb-4 px-1">
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                            <line x1="16" y1="2" x2="16" y2="6" />
+                                            <line x1="8" y1="2" x2="8" y2="6" />
+                                            <line x1="3" y1="10" x2="21" y2="10" />
+                                        </svg>
+                                        21-04-2025
+                                    </span>
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg>
+                                        2 mins reading
+                                    </span>
+                                </div>
+                                <h3
+                                    class="text-[20px] lg:text-[26px] font-bold text-slate-900 mb-3 px-1 leading-tight group-hover:text-burgundy transition-colors">
+                                    Legal Aspects of UAE Property Ownership for Expats</h3>
+                                <p class="text-slate-500 text-[14px] lg:text-[16px] px-1 leading-relaxed line-clamp-2">
+                                    A comprehensive guide to the essential regulations, Golden Visas, and paperwork you
+                                    need
+                                    in Abu Dhabi and Dubai.
+                                </p>
+                            </div>
+
+                            <!-- Article 4 -->
+                            <div class="group cursor-pointer text-left">
+                                <div
+                                    class="relative aspect-[16/10] rounded-[24px] lg:rounded-[32px] overflow-hidden mb-6 shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        alt="Article Image">
+                                </div>
+                                <div
+                                    class="flex items-center gap-6 text-slate-400 text-[12px] lg:text-[13px] font-medium mb-4 px-1">
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                            <line x1="16" y1="2" x2="16" y2="6" />
+                                            <line x1="8" y1="2" x2="8" y2="6" />
+                                            <line x1="3" y1="10" x2="21" y2="10" />
+                                        </svg>
+                                        21-04-2025
+                                    </span>
+                                    <span class="flex items-center gap-2">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg>
+                                        2 mins reading
+                                    </span>
+                                </div>
+                                <h3
+                                    class="text-[20px] lg:text-[26px] font-bold text-slate-900 mb-3 px-1 leading-tight group-hover:text-burgundy transition-colors">
+                                    How to Stage Your Home for a Faster Sale</h3>
+                                <p class="text-slate-500 text-[14px] lg:text-[16px] px-1 leading-relaxed line-clamp-2">
+                                    Expert tips on interior design and decluttering to make your property stand out and
+                                    attract high-value buyers.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Havenix CTA Section -->
+
+                <!-- Newsletter Section -->
+                <section class="reveal py-20 lg:py-32 px-4 lg:px-12 bg-white">
+                    <div class="max-w-[1340px] mx-auto">
+                        <div
+                            class="relative bg-[#000000] rounded-[40px] lg:rounded-[56px] overflow-hidden p-8 lg:p-20 shadow-2xl">
+                            <!-- Subtle Architecture Pattern Overlay -->
+                            <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+                                style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');">
+                            </div>
+
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <!-- Icon -->
+                                <div
+                                    class="w-14 h-14 lg:w-16 lg:h-16 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mb-8 border border-white/20">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                </div>
+
+                                <h2
+                                    class="text-[32px] lg:text-[52px] font-bold text-white mb-6 tracking-tight leading-tight max-w-3xl">
+                                    Stay up to date with the <br class="hidden lg:block"> latest UAE property news
+                                </h2>
+
+                                <p
+                                    class="text-white/70 text-[16px] lg:text-[18px] mb-12 max-w-xl mx-auto leading-relaxed">
+                                    Join our newsletter for expert UAE market analysis, exclusive property listings, and
+                                    actionable insights delivered to your inbox.
+                                </p>
+
+                                <!-- Form Container -->
+                                <div
+                                    class="w-full max-w-2xl bg-white/10 backdrop-blur-sm p-1.5 lg:p-2 rounded-[24px] lg:rounded-[32px] border border-white/20 flex flex-col sm:flex-row items-center gap-2">
+                                    <input type="email" placeholder="Enter your email address"
+                                        class="w-full bg-transparent border-none focus:ring-0 text-white font-medium px-6 py-4 placeholder-white/40 text-[16px]">
+                                    <button
+                                        class="w-full sm:w-auto bg-white text-[#000000] px-10 py-4 lg:py-5 rounded-[18px] lg:rounded-[26px] font-bold text-[16px] hover:bg-slate-100 transition-all shadow-lg active:scale-95 whitespace-nowrap">
+                                        Subscribe Now
+                                    </button>
+                                </div>
+
+                                <!-- Trusted Badge -->
+                                <div class="mt-10 flex items-center gap-3">
+                                    <div class="flex -space-x-3">
+                                        <img src="https://i.pravatar.cc/100?u=1"
+                                            class="w-8 h-8 rounded-full border-2 border-[#000000] object-cover"
+                                            alt="User">
+                                        <img src="https://i.pravatar.cc/100?u=2"
+                                            class="w-8 h-8 rounded-full border-2 border-[#000000] object-cover"
+                                            alt="User">
+                                        <img src="https://i.pravatar.cc/100?u=3"
+                                            class="w-8 h-8 rounded-full border-2 border-[#000000] object-cover"
+                                            alt="User">
+                                    </div>
+                                    <span class="text-white/60 text-[14px]">Joined by 5,000+ elite members</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-white pt-20 border-t border-slate-100">
+        <div class="max-w-[1340px] mx-auto px-4 lg:px-10 pb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+                <!-- Branding & Socials -->
+                <div class="lg:col-span-2 pr-0 lg:pr-20">
+                    <div class="flex items-center mb-6">
+                        <div class="flex items-center justify-center px-6 py-4 ">
+                            <img src="alex.png" alt="Alexhome Logo" class="h-10 lg:h-12 object-contain">
+                        </div>
+                    </div>
+                    <p class="text-slate-500 text-[15px] leading-relaxed mb-8 max-w-sm">
+                        Experience the gold standard of UAE real estate discovery. Find and own the most prestigious
+                        properties with Alexhome elite market insights.
+                    </p>
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-5 mb-8">
+                        <a href="#" class="text-slate-400 hover:text-burgundy transition-colors">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-burgundy transition-colors">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M15 10l-4 4l6 6l4-16l-18 7l4 2l2 6l3-4" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-burgundy transition-colors">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-burgundy transition-colors">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                    </div>
+                    <!-- Status Badge -->
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-slate-100 bg-slate-50/50">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-600 text-[13px] font-medium">Market Insights Operational</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Properties -->
+                <div>
+                    <h4 class="text-slate-900 font-bold text-[16px] mb-6">Properties</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Buy
+                                Property</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Rent
+                                Property</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Sell
+                                Property</a></li>
+                        <li><a href="#"
+                                class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Commercial</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Company -->
+                <div>
+                    <h4 class="text-slate-900 font-bold text-[16px] mb-6">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">About
+                                Alexhome</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Careers
+                                <span
+                                    class="ml-1 bg-emerald-100 text-emerald-600 text-[10px] px-1.5 py-0.5 rounded-md font-bold uppercase">Hiring</span></a>
+                        </li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Press
+                                Center</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Contact
+                                Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Explore -->
+                <div>
+                    <h4 class="text-slate-900 font-bold text-[16px] mb-6">Explore</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#"
+                                class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Investment
+                                Guide</a></li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Market
+                                Trends</a></li>
+                        <li><a href="#"
+                                class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Neighborhoods</a>
+                        </li>
+                        <li><a href="#" class="text-slate-500 hover:text-burgundy transition-colors text-[15px]">Elite
+                                Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bg-slate-50 border-t border-slate-100 py-8">
+            <div
+                class="max-w-[1340px] mx-auto px-4 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                <p class="text-slate-500 text-[14px]">
+                    &copy; 2026 Alexhome Elite Real Estate — All rights reserved.
+                </p>
+                <div class="flex items-center gap-8">
+                    <a href="#" class="text-slate-500 hover:text-slate-900 transition-colors text-[14px]">Privacy
+                        Policy</a>
+                    <a href="#" class="text-slate-500 hover:text-slate-900 transition-colors text-[14px]">Terms of
+                        Use</a>
+                    <a href="#" class="text-slate-500 hover:text-slate-900 transition-colors text-[14px]">Cookie
+                        Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('main-header');
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const closeSidebar = document.getElementById('close-sidebar');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('translate-x-full');
+            sidebar.classList.toggle('invisible');
+            sidebarOverlay.classList.toggle('hidden');
+            
+            // Handle body scroll for mobile correctly
+            if (sidebar.classList.contains('translate-x-full')) {
+                document.body.classList.remove('overflow-hidden');
+            } else {
+                document.body.classList.add('overflow-hidden');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleSidebar);
+        closeSidebar.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                // Scrolled state
+                header.classList.remove('max-w-[1340px]', 'rounded-[28px]', 'top-4', 'inset-x-4', 'lg:top-6', 'lg:inset-x-0', 'lg:border-white/50', 'bg-white/90', 'lg:bg-white/90', 'bg-white/95', 'py-4', 'lg:py-5');
+                header.classList.add('max-w-full', 'top-0', 'left-0', 'right-0', 'rounded-none', 'border-b', 'border-slate-200/60', 'py-6', 'lg:py-8', 'bg-white');
+                header.style.width = '100vw';
+                header.style.margin = '0';
+            } else {
+                // Top state
+                header.classList.add('max-w-[1240px]', 'rounded-[28px]', 'top-4', 'inset-x-4', 'lg:top-6', 'lg:inset-x-0', 'lg:border-white/50', 'bg-white/90', 'lg:bg-white/90', 'py-4', 'lg:py-5');
+                header.classList.remove('max-w-full', 'top-0', 'left-0', 'right-0', 'rounded-none', 'border-b', 'border-slate-200/60', 'py-6', 'lg:py-8', 'bg-white');
+                header.style.width = '';
+                header.style.margin = '0 auto';
+                header.style.paddingRight = ''; // Always clean on top
+            }
+        });
+
+        // Popup Logic
+        const popup = document.getElementById('chic-popup');
+        const closePopup = document.getElementById('close-popup');
+
+        setTimeout(() => {
+            popup.classList.add('show');
+        }, 5000);
+
+        closePopup.addEventListener('click', () => {
+            popup.classList.remove('show');
+        });
+
+        // Reveal on Scroll Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    // Remove active to replay animation when scrolling back
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        function switchTab(element) {
+            // Find the parent container of the tabs
+            const container = element.parentElement;
+            const buttons = container.querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                // Determine if it's the search bar tabs or discovery tabs based on parent classes
+                const isSearchBar = container.classList.contains('bg-slate-100/80');
+
+                if (isSearchBar) {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-500', 'hover:text-burgundy');
+                } else {
+                    // Discovery tabs
+                    btn.classList.remove('bg-[#000000]', 'text-white', 'shadow-lg', 'shadow-black/20');
+                    btn.classList.add('bg-slate-50', 'text-slate-600', 'border', 'border-slate-100');
+                }
+            });
+
+            // Set active state for clicked button
+            const isSearchBar = container.classList.contains('bg-slate-100/80');
+            if (isSearchBar) {
+                element.classList.add('tab-active');
+                element.classList.remove('text-slate-500', 'hover:text-burgundy');
+            } else {
+                element.classList.remove('bg-slate-50', 'text-slate-600', 'border', 'border-slate-100');
+                element.classList.add('bg-[#000000]', 'text-white', 'shadow-lg', 'shadow-black/20');
+            }
+        }
+    </script>
+</body>
+
+</html>
